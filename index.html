@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestra noche especial</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+margin:0;
+min-height:100vh;
+background:
+linear-gradient(140deg,#ffd4df,#fff5f7,#f6c1d5);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:auto;
+padding:20px;
+
+}
+
+
+.card{
+
+width:100%;
+max-width:430px;
+
+background:white;
+
+border-radius:28px;
+
+padding:25px;
+
+box-shadow:
+0 15px 40px rgba(150,50,90,.25);
+
+animation:show .7s;
+
+}
+
+
+h1{
+
+color:#b83265;
+
+}
+
+
+p{
+
+line-height:1.6;
+color:#555;
+
+}
+
+
+button,select{
+
+width:100%;
+
+padding:14px;
+
+margin:8px 0;
+
+border-radius:25px;
+
+border:none;
+
+font-size:16px;
+
+}
+
+
+.primary{
+
+background:#b83265;
+color:white;
+
+}
+
+
+.option{
+
+background:#fff0f5;
+border:2px solid #f2aac4;
+
+}
+
+
+
+.selected{
+
+background:#b83265;
+color:white;
+
+}
+
+
+
+.hidden{
+
+display:none;
+
+}
+
+
+
+#no{
+
+background:#777;
+color:white;
+
+position:absolute;
+
+width:auto;
+
+}
+
+
+
+.step{
+
+animation:slide .5s;
+
+}
+
+
+
+.final-img{
+
+width:100%;
+
+border-radius:25px;
+
+margin-top:20px;
+
+box-shadow:
+0 10px 30px #0004;
+
+}
+
+
+
+.fresas{
+
+text-align:center;
+font-size:25px;
+
+}
+
+
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:scale(.8);
+}
+
+to{
+opacity:1;
+transform:scale(1);
+}
+
+}
+
+
+@keyframes slide{
+
+from{
+transform:translateX(30px);
+opacity:0;
+}
+
+to{
+transform:translateX(0);
+opacity:1;
+}
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="card" id="inicio">
+
+
+<div class="fresas">
+🍓 🌸 🍓
+</div>
+
+
+<h1>Hola Lau</h1>
+
+
+<p>
+Preparé algo diferente para ti.
+
+Quiero invitarte a un momento especial conmigo.
+</p>
+
+
+<h2>
+¿Quieres agendar nuestra cita?
+</h2>
+
+
+<button class="primary" onclick="aceptar()">
+Quiero hacerlo
+</button>
+
+
+<button id="no" onclick="rechazo()">
+No
+</button>
+
+
+<p id="mensaje"></p>
+
+
+</div>
+
+
+
+
+
+<div class="card hidden" id="agenda">
+
+
+
+<div class="step" id="paso1">
+
+<h1>Primero...</h1>
+
+<p>
+La cita será el 20 de junio.
+
+No te preocupes por la hora,
+yo te llevo a tu casa.
+</p>
+
+
+<h3>Elige la hora</h3>
+
+
+<select id="hora">
+
+<option>7:00 PM</option>
+<option>7:30 PM</option>
+<option>8:00 PM</option>
+<option>8:30 PM</option>
+<option>9:00 PM</option>
+
+</select>
+
+
+<button class="primary" onclick="siguiente(1)">
+Continuar
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="hidden step" id="paso2">
+
+
+<h1>Segundo...</h1>
+
+
+<p>
+¿Dónde quieres que vivamos este momento?
+</p>
+
+
+<button class="option" onclick="elegir(this,'lugar')">
+Cafetería romántica
+</button>
+
+
+<button class="option" onclick="elegir(this,'lugar')">
+Restaurante elegante
+</button>
+
+
+<button class="option" onclick="elegir(this,'lugar')">
+Cena bajo las estrellas
+</button>
+
+
+<button class="primary" onclick="siguiente(2)">
+Continuar
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="hidden step" id="paso3">
+
+
+<h1>Tercero...</h1>
+
+
+<p>
+Elige cómo quieres que nos veamos esa noche.
+</p>
+
+
+<button class="option" onclick="elegir(this,'ella')">
+Elegante
+</button>
+
+
+<button class="option" onclick="elegir(this,'ella')">
+Cómoda pero bonita
+</button>
+
+
+
+<h3>Yo</h3>
+
+
+<button class="option" onclick="elegir(this,'yo')">
+Formal
+</button>
+
+
+<button class="option" onclick="elegir(this,'yo')">
+Elegante casual
+</button>
+
+
+<button class="primary" onclick="siguiente(3)">
+Continuar
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="hidden step" id="paso4">
+
+
+<h1>Último detalle</h1>
+
+
+<p>
+El postre para cerrar una noche especial.
+</p>
+
+
+<button class="option" onclick="elegir(this,'postre')">
+Fresas con chocolate
+</button>
+
+
+<button class="option" onclick="elegir(this,'postre')">
+Cheesecake
+</button>
+
+
+<button class="option" onclick="elegir(this,'postre')">
+Pastel
+</button>
+
+
+
+<button class="primary" onclick="final()">
+Ver sorpresa
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card hidden" id="final">
+
+
+<h1>Para ti</h1>
+
+
+<div id="resumen"></div>
+
+
+
+<img 
+class="final-img"
+src="foto.jpg">
+
+
+
+<p>
+
+Lau, estos 4 meses han sido algo muy especial para mí.
+
+Quiero que sepas que cada momento contigo me confirma
+que eres la persona con la que quiero compartir mi vida.
+
+Por eso quería preparar algo diferente,
+algo que represente lo que siento y la promesa
+de seguir construyendo recuerdos juntos.
+
+Espero que esta noche sea una de muchas más.
+
+Te quiero mucho.
+
+</p>
+
+
+<button class="primary" onclick="correo()">
+Confirmar mi cita
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+let datos={};
+
+let intentos=0;
+
+
+
+function aceptar(){
+
+inicio.classList.add("hidden");
+
+agenda.classList.remove("hidden");
+
+}
+
+
+
+function rechazo(){
+
+
+intentos++;
+
+
+mensaje.innerHTML=
+[
+"¿Segura? Este momento significa mucho para mí.",
+"Llevo tiempo preparando esto...",
+"Creo que ese no no era sincero."
+]
+[Math.min(intentos-1,2)];
+
+
+
+let b=document.getElementById("no");
+
+
+b.style.left=Math.random()*70+"%";
+b.style.top=Math.random()*70+"%";
+
+
+b.style.transform=
+`scale(${1-intentos*.2})`;
+
+
+}
+
+
+
+
+
+function siguiente(n){
+
+document.getElementById("paso"+n)
+.classList.add("hidden");
+
+
+document.getElementById("paso"+(n+1))
+.classList.remove("hidden");
+
+
+}
+
+
+
+
+
+function elegir(btn,tipo){
+
+
+document.querySelectorAll(".option")
+.forEach(x=>x.classList.remove("selected"));
+
+
+btn.classList.add("selected");
+
+
+datos[tipo]=btn.innerText;
+
+
+}
+
+
+
+
+
+function final(){
+
+
+datos.hora=
+document.getElementById("hora").value;
+
+
+agenda.classList.add("hidden");
+
+document.getElementById("final")
+.classList.remove("hidden");
+
+
+resumen.innerHTML=
+
+`
+<p>
+20 de junio<br>
+${datos.hora}<br>
+${datos.lugar}<br>
+${datos.ella}<br>
+${datos.yo}<br>
+${datos.postre}
+</p>
+`;
+
+}
+
+
+
+
+
+function correo(){
+
+
+let texto=
+
+JSON.stringify(datos,null,2);
+
+
+
+window.location.href=
+
+"mailto:albertou448@gmail.com?subject=Cita confirmada&body="
++encodeURIComponent(texto);
+
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
